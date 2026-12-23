@@ -13,7 +13,7 @@ function mockPcmResponse(pcm: Uint8Array, channels: '1' | '2' = '1') {
       new Response(pcm, {
         status: 200,
         headers: {
-          'Content-Type': `audio/pcm;rate=48000;channels=${channels}`,
+          'Content-Type': `audio/pcm;rate=24000;channels=${channels}`,
           'X-Audio-Channels': channels,
         },
       }),
@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 describe('AniwaffleEngine', () => {
-  it('requests 48 kHz PCM and wraps it in a mono WAV', async () => {
+  it('requests 24 kHz PCM and wraps it in a mono WAV', async () => {
     const pcm = new Uint8Array([1, 0, 2, 0, 3, 0, 4, 0]);
     const fetchMock = mockPcmResponse(pcm);
 
@@ -51,11 +51,11 @@ describe('AniwaffleEngine', () => {
     expect(JSON.parse(init.body)).toEqual({
       text: 'こんにちは',
       voice_id: 'builtin_voice_051',
-      output_format: 'pcm_48000',
+      output_format: 'pcm_24000',
     });
     expect(parseWavHeader(audio)).toEqual({
       channels: 1,
-      sampleRate: 48000,
+      sampleRate: 24000,
       bitsPerSample: 16,
       audioFormat: 1,
     });

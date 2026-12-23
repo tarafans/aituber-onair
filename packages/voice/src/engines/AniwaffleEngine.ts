@@ -14,7 +14,8 @@ export type AniwaffleModel =
   | 'waffle:0.1-flash-preview'
   | 'waffle:0.1-stereo-preview';
 
-const SAMPLE_RATE = 48000;
+// The rate every Aniwaffle plan accepts. Free and Starter reject 48 kHz.
+const SAMPLE_RATE = 24000;
 
 const EMOTION_TAGS: ReadonlySet<TalkStyle> = new Set([
   'happy',
